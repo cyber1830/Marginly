@@ -31,8 +31,11 @@ export default function StorefrontPage() {
   async function placeOrder() {
     const response = await fetch("/api/orders", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: cart, total, payment: "UPI" }),
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": crypto.randomUUID(),
+      },
+      body: JSON.stringify({ items: cart, payment: "UPI" }),
     });
     if (response.ok) setOrdered(true);
   }

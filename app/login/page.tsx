@@ -8,12 +8,19 @@ export default function LoginPage() {
     const email = (
       event.currentTarget.elements.namedItem("email") as HTMLInputElement
     ).value;
-    await fetch("/api/session", {
+    const password = (
+      event.currentTarget.elements.namedItem("password") as HTMLInputElement
+    ).value;
+    const response = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, password }),
     });
-    setMessage("Demo session created. Opening workspace…");
+    if (!response.ok) {
+      setMessage((await response.json()).error || "Unable to sign in");
+      return;
+    }
+    setMessage("Signed in. Opening workspace…");
     setTimeout(() => {
       window.location.href = "/dashboard";
     }, 400);
@@ -47,6 +54,7 @@ export default function LoginPage() {
             />
             <input
               required
+              name="password"
               type="password"
               placeholder="Password"
               className="w-full rounded-lg border border-white/20 bg-white/10 p-4 text-white outline-none placeholder:text-paper/40 focus:border-saffron"
@@ -57,7 +65,7 @@ export default function LoginPage() {
           </form>
           {message && <p className="mt-4 text-sm text-[#b8d8bc]">{message}</p>}
           <p className="mt-7 text-xs text-paper/40">
-            Demo mode · No credentials are transmitted or stored.
+            Demo fallback is active until a database is connected.
           </p>
         </section>
       </div>

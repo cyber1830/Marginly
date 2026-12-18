@@ -3,16 +3,39 @@ import { FormEvent, useState } from "react";
 export default function OnboardingPage() {
   const [role, setRole] = useState("Owner");
   const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") || "");
-    const session = await fetch("/api/session", {
+    const response = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({
+        email,
+        password: String(form.get("password") || ""),
+        restaurant: String(form.get("restaurant") || ""),
+        zipcode: String(form.get("zipcode") || ""),
+        role: role.toLowerCase(),
+      }),
     });
-    if (!session.ok) return;
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      if (response.status === 503) {
+        const session = await fetch("/api/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, role: role.toLowerCase() }),
+        });
+        if (!session.ok) {
+          setError("Unable to create your workspace");
+          return;
+        }
+      } else {
+        setError(body.error || "Unable to create your account");
+        return;
+      }
+    }
     setReady(true);
     setTimeout(() => {
       window.location.href = "/dashboard";
@@ -47,8 +70,20 @@ export default function OnboardingPage() {
               />
             </label>
             <label className="block text-xs font-bold uppercase tracking-widest text-ink/50">
+              Password
+              <input
+                name="password"
+                required
+                minLength={8}
+                type="password"
+                placeholder="At least 8 characters"
+                className="mt-2 w-full rounded-lg border border-ink/15 bg-white p-4 font-normal normal-case tracking-normal outline-none focus:border-forest"
+              />
+            </label>
+            <label className="block text-xs font-bold uppercase tracking-widest text-ink/50">
               Restaurant name
               <input
+                name="restaurant"
                 required
                 placeholder="Your restaurant name"
                 className="mt-2 w-full rounded-lg border border-ink/15 bg-white p-4 font-normal normal-case tracking-normal outline-none focus:border-forest"
@@ -57,6 +92,7 @@ export default function OnboardingPage() {
             <label className="block text-xs font-bold uppercase tracking-widest text-ink/50">
               Primary zipcode
               <input
+                name="zipcode"
                 required
                 inputMode="numeric"
                 placeholder="400001"
@@ -90,6 +126,7 @@ export default function OnboardingPage() {
             <button className="rounded-full bg-forest px-5 py-4 font-bold text-white">
               {ready ? "Workspace ready ✓" : "Create workspace ↗"}
             </button>
+            {error && <p className="text-sm text-tomato" role="alert">{error}</p>}
           </form>
         </div>
       </div>

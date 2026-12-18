@@ -1,15 +1,20 @@
 import { NextResponse } from "next/server";
+import { createSessionToken } from "../../../lib/auth";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
-  if (!body.email)
+  if (typeof body.email !== "string" || !/^\S+@\S+\.\S+$/.test(body.email))
     return NextResponse.json({ error: "Email is required" }, { status: 400 });
+  const role = ["owner", "manager", "staff"].includes(body.role)
+    ? body.role
+    : "owner";
+  const token = createSessionToken({ email: body.email.trim().toLowerCase(), role });
   const response = NextResponse.json({
     ok: true,
     demo: true,
-    user: { email: body.email, role: "owner" },
+    user: { email: body.email.trim().toLowerCase(), role },
   });
-  response.cookies.set("marginly_demo_session", "demo", {
+  response.cookies.set("marginly_demo_session", token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
