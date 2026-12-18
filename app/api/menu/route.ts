@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasDemoSession } from "../../../lib/auth";
+import { hasRole } from "../../../lib/auth";
 const items = [
   { id: "item_1", name: "Spicy rigatoni", price: 19.5, available: true },
   { id: "item_2", name: "Chicken sandwich", price: 17, available: true },
@@ -9,7 +9,7 @@ export async function GET() {
   return NextResponse.json({ illustrative: true, syncedAt: "today", items });
 }
 export async function PATCH(request: Request) {
-  if (!hasDemoSession(request))
+  if (!hasRole(request, ["owner", "manager"]))
     return NextResponse.json(
       { error: "Owner session required" },
       { status: 401 },

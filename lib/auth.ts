@@ -55,3 +55,8 @@ export function getSession(request: Request): Session | null {
 export function hasDemoSession(request: Request) {
   return getSession(request) !== null;
 }
+
+export function hasRole(request: Request, allowed: Session["role"][]) {
+  const session = getSession(request);
+  return session !== null && allowed.includes(session.role);
+}

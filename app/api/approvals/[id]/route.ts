@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { hasDemoSession } from "../../../../lib/auth";
+import { hasRole } from "../../../../lib/auth";
 export async function POST(
   request: Request,
   { params }: { params: { id: string } },
 ) {
-  if (!hasDemoSession(request))
+  if (!hasRole(request, ["owner", "manager"]))
     return NextResponse.json(
       { error: "Owner session required" },
       { status: 401 },
