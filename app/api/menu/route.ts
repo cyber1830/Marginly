@@ -5,7 +5,8 @@ const items = [
   { id: "item_2", name: "Chicken sandwich", price: 17, available: true },
   { id: "item_3", name: "Caesar salad", price: 12, available: false },
 ];
-export async function GET() {
+export async function GET(request: Request) {
+  if (!hasRole(request, ["owner", "manager"])) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   return NextResponse.json({ illustrative: true, syncedAt: "today", items });
 }
 export async function PATCH(request: Request) {

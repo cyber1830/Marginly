@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-export async function GET() {
+import { hasRole } from "../../../lib/auth";
+export async function GET(request: Request) {
+  if (!hasRole(request, ["owner", "manager"])) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   return NextResponse.json({
     illustrative: true,
     assets: [
@@ -19,6 +21,7 @@ export async function GET() {
   });
 }
 export async function POST(request: Request) {
+  if (!hasRole(request, ["owner", "manager"])) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   const body = await request.json();
   return NextResponse.json({
     ok: true,

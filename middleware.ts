@@ -10,6 +10,7 @@ export function middleware(request: NextRequest) {
     "/reports",
     "/settings",
     "/team",
+    "/agent",
   ];
   if (
     ownerPaths.some((path) => request.nextUrl.pathname.startsWith(path)) &&
@@ -28,5 +29,6 @@ export const config = {
     "/reports/:path*",
     "/settings/:path*",
     "/team/:path*",
+    "/agent/:path*",
   ],
 };

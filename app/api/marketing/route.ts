@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { hasDemoSession } from "../../../lib/auth";
-export async function GET() {
+export async function GET(request: Request) {
+  if (!hasDemoSession(request)) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   return NextResponse.json({
     illustrative: true,
     campaigns: [
