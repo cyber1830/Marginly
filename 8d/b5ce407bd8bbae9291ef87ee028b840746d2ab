@@ -1,0 +1,121 @@
+app/api/agent/route.ts
+  s_77169d7950609d::t_e5f3528609ea26 2,12,14-15
+app/api/auth/login/route.ts
+  s_77169d7950609d::t_22ee07e5abec63 19
+  s_77169d7950609d::t_e5f3528609ea26 29-32,37-39
+app/api/auth/register/route.ts
+  s_77169d7950609d::t_e5f3528609ea26 11,24,33
+app/api/pos/route.ts
+  s_77169d7950609d::t_e5f3528609ea26 2,24-25,30
+app/api/session/route.ts
+  s_77169d7950609d::t_e5f3528609ea26 11-14
+app/onboarding/page.tsx
+  s_77169d7950609d::t_e5f3528609ea26 7-11,25,34
+app/pricing/page.tsx
+  s_77169d7950609d::t_e5f3528609ea26 10,15
+lib/auth.ts
+  s_77169d7950609d::t_e5f3528609ea26 6,64-67
+prisma/schema.prisma
+  s_77169d7950609d::t_e5f3528609ea26 13,123-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "8db5ce407bd8bbae9291ef87ee028b840746d2ab",
+  "branch": "main",
+  "prompts": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:201bc7a20b8142bf090bcc2c9a292fb86dab6e47c18bde2bed81c3a0fe270fb2",
+      "total_additions": 47,
+      "total_deletions": 16,
+      "accepted_lines": 43,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:201bc7a20b8142bf090bcc2c9a292fb86dab6e47c18bde2bed81c3a0fe270fb2",
+      "stats": {
+        "total_additions": 47,
+        "total_deletions": 16,
+        "accepted_lines": 43,
+        "overriden_lines": 0,
+        "files": {
+          "app/api/agent/route.ts": {
+            "total_additions": 4,
+            "total_deletions": 4,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          },
+          "app/api/auth/login/route.ts": {
+            "total_additions": 8,
+            "total_deletions": 4,
+            "accepted_lines": 8,
+            "overriden_lines": 0
+          },
+          "app/api/auth/register/route.ts": {
+            "total_additions": 3,
+            "total_deletions": 1,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "app/api/pos/route.ts": {
+            "total_additions": 4,
+            "total_deletions": 1,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          },
+          "app/api/session/route.ts": {
+            "total_additions": 4,
+            "total_deletions": 1,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          },
+          "app/onboarding/page.tsx": {
+            "total_additions": 7,
+            "total_deletions": 1,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          },
+          "app/pricing/page.tsx": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "lib/auth.ts": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "prisma/schema.prisma": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "tsconfig.tsbuildinfo": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"8db5ce407bd8bbae9291ef87ee028b840746d2ab","tree":"841eccb05d38f584140524ad9726da0b830c743e","files":{"app/api/agent/route.ts":"c86c471a4297cdba3b03b300121a0ddd53b59f85","app/api/auth/login/route.ts":"c8d20ad512ec0a4a7fb456d028b3078011fc510e","app/api/auth/register/route.ts":"e00547242eb2c1f89fe7f4343a68493c57c9898f","app/api/pos/route.ts":"41d651ffa79e317a4261c5659b814555a4ad5a31","app/api/session/route.ts":"6b16f2b1666be7563470a31abb7b906736fb32b7","app/onboarding/page.tsx":"2a5e65900d72bea9bb80111c2762c3a7028bdd91","app/pricing/page.tsx":"2045837e51f07ce6761d41d866853eee9d9b4f88","lib/auth.ts":"415dc15863ba236ab5d572aa68b3e6c2db3060eb","prisma/schema.prisma":"ad4d849bc16ccb2fa802eb7398a30c1ab2d980b4"},"digest":"3b1ca6e1dbca171fa125d545c61809e629f045c2ae1f79a7a43a17b306636442"}
+}
