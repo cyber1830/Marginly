@@ -38,6 +38,15 @@ export type VisualAsset = {
   status: string;
   authenticity: string;
 };
+export type PosState = {
+  connected: boolean;
+  provider: string;
+  restaurant: string;
+  lastSyncedAt: string | null;
+  importedOrders: number;
+  syncedMenuItems: number;
+  illustrative: boolean;
+};
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, init);
@@ -57,4 +66,11 @@ export const api = {
     ),
   marketing: () => request<{ campaigns: Campaign[] }>("/api/marketing"),
   visuals: () => request<{ assets: VisualAsset[] }>("/api/visuals"),
+  pos: () => request<PosState>("/api/pos"),
+  posAction: (action: "connect" | "sync" | "disconnect", provider?: string) =>
+    request<PosState>("/api/pos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, provider }),
+    }),
 };

@@ -10,11 +10,13 @@ import {
   LineChart,
   Megaphone,
   Package,
+  PlugZap,
+  RefreshCw,
   ShoppingBag,
   Store,
   Users,
 } from "lucide-react";
-import { api, type Benchmark, type Order, type Report } from "../../lib/api";
+import { api, type Benchmark, type Order, type PosState, type Report } from "../../lib/api";
 type View =
   | "home"
   | "benchmark"
@@ -24,7 +26,8 @@ type View =
   | "orders"
   | "marketing"
   | "reports"
-  | "agent";
+  | "agent"
+  | "pos";
 const nav: Array<{ id: View; label: string; icon: typeof LayoutDashboard }> = [
   { id: "home", label: "Home", icon: LayoutDashboard },
   { id: "benchmark", label: "Benchmark", icon: LineChart },
@@ -32,6 +35,7 @@ const nav: Array<{ id: View; label: string; icon: typeof LayoutDashboard }> = [
   { id: "visuals", label: "Visuals", icon: ImageIcon },
   { id: "storefront", label: "Storefront", icon: Store },
   { id: "orders", label: "Orders", icon: ShoppingBag },
+  { id: "pos", label: "POS Integration", icon: PlugZap },
   { id: "marketing", label: "Marketing", icon: Megaphone },
   { id: "reports", label: "Reports", icon: LineChart },
   { id: "agent", label: "Ask Agent", icon: Bot },
@@ -90,16 +94,18 @@ export default function DashboardPage() {
   const [benchmark, setBenchmark] = useState<Benchmark | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [report, setReport] = useState<Report | null>(null);
+  const [pos, setPos] = useState<PosState | null>(null);
   const [decisions, setDecisions] = useState<Record<number, string>>({});
   const [published, setPublished] = useState(false);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
   useEffect(() => {
-    Promise.all([api.benchmark(), api.orders(), api.reports()])
-      .then(([b, o, r]) => {
+    Promise.all([api.benchmark(), api.orders(), api.reports(), api.pos()])
+      .then(([b, o, r, p]) => {
         setBenchmark(b);
         setOrders(o.orders);
         setReport(r);
+        setPos(p);
         setReady(true);
       })
       .catch(() => setReady(false));
@@ -107,6 +113,20 @@ export default function DashboardPage() {
   const go = (next: View) => {
     setView(next);
     setNotice("");
+  };
+  const posAction = async (action: "connect" | "sync" | "disconnect") => {
+    try {
+      setPos(await api.posAction(action, pos?.provider));
+      setNotice(
+        action === "connect"
+          ? "POS connected in demo mode"
+          : action === "sync"
+            ? "POS data synced"
+            : "POS disconnected",
+      );
+    } catch {
+      setNotice("POS action failed · try again");
+    }
   };
   const decide = async (index: number, decision: string) => {
     setDecisions((current) => ({ ...current, [index]: decision }));
@@ -569,6 +589,115 @@ export default function DashboardPage() {
                     </div>
                   ))}
                 </Panel>
+              </>
+            )}
+            {view === "pos" && (
+              <>
+                <Header
+                  ready={ready}
+                  eyebrow="Operations · POS integration"
+                  title="Keep orders in sync."
+                />
+                <p className="mb-5 max-w-2xl text-sm text-ink/55">
+                  Connect your restaurant POS to bring orders and menu updates
+                  into Marginly. Every sync is visible and can be stopped by the
+                  owner.
+                </p>
+                <div className="grid gap-5 md:grid-cols-[1.1fr_.9fr]">
+                  <Panel>
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-[.18em] text-forest">
+                          POS connector
+                        </p>
+                        <h2 className="mt-2 font-display text-3xl">
+                          {pos?.provider || "Petpooja"}
+                        </h2>
+                        <p className="mt-2 text-sm text-ink/55">
+                          {pos?.connected
+                            ? "Connected · demo sync is active"
+                            : "Not connected · credentials are not stored"}
+                        </p>
+                      </div>
+                      <span
+                        className={`rounded-full px-3 py-2 text-xs font-bold ${pos?.connected ? "bg-[#e6f0e8] text-forest" : "bg-[#f3eee7] text-ink/55"}`}
+                      >
+                        {pos?.connected ? "Connected" : "Needs connection"}
+                      </span>
+                    </div>
+                    <label className="mt-7 block text-xs font-bold text-ink/60">
+                      Choose POS provider
+                      <select
+                        value={pos?.provider || "Petpooja"}
+                        onChange={(event) =>
+                          setPos((current) => ({
+                            ...(current as PosState),
+                            provider: event.target.value,
+                          }))
+                        }
+                        className="mt-2 w-full rounded-lg border border-ink/15 bg-white p-3 text-sm font-normal outline-none focus:border-forest"
+                      >
+                        <option>Petpooja</option>
+                        <option>Restroworks</option>
+                        <option>Posist</option>
+                        <option>Custom webhook</option>
+                      </select>
+                    </label>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {!pos?.connected ? (
+                        <button
+                          onClick={() => posAction("connect")}
+                          className="rounded-full bg-forest px-5 py-3 text-sm font-bold text-white"
+                        >
+                          Connect POS
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            onClick={() => posAction("sync")}
+                            className="flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-bold text-white"
+                          >
+                            <RefreshCw className="h-4 w-4" /> Sync now
+                          </button>
+                          <button
+                            onClick={() => posAction("disconnect")}
+                            className="rounded-full border border-ink/15 px-5 py-3 text-sm"
+                          >
+                            Disconnect
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    <p className="mt-5 text-xs leading-5 text-ink/45">
+                      Demo mode: this simulates the connector. Production API
+                      credentials and webhooks will be added when the provider
+                      account is connected.
+                    </p>
+                  </Panel>
+                  <Panel>
+                    <h2 className="font-display text-3xl">Sync health</h2>
+                    <div className="mt-5 space-y-4">
+                      <Metric
+                        value={String(pos?.importedOrders || 0)}
+                        label="Orders imported"
+                      />
+                      <Metric
+                        value={String(pos?.syncedMenuItems || 0)}
+                        label="Menu items synced"
+                      />
+                      <div className="rounded-xl bg-[#f3eee7] p-5 text-sm">
+                        <span className="block text-xs text-ink/50">
+                          Last sync
+                        </span>
+                        <b className="mt-1 block text-forest">
+                          {pos?.lastSyncedAt
+                            ? new Date(pos.lastSyncedAt).toLocaleString("en-IN")
+                            : "Not synced yet"}
+                        </b>
+                      </div>
+                    </div>
+                  </Panel>
+                </div>
               </>
             )}
             {view === "marketing" && (
