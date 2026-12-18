@@ -1,0 +1,88 @@
+app/api/approvals/[id]/route.ts
+  s_77169d7950609d::t_6bbf1b16b7d63e 2,7
+app/api/menu/route.ts
+  s_77169d7950609d::t_6bbf1b16b7d63e 2,12
+app/api/settings/route.ts
+  s_77169d7950609d::t_6bbf1b16b7d63e 2,26
+app/api/team/invites/route.ts
+  s_77169d7950609d::t_6bbf1b16b7d63e 3,5
+lib/auth.ts
+  s_77169d7950609d::t_6bbf1b16b7d63e 58-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "86a144d180b4d5b89b5bcb745e755bce86380331",
+  "branch": "main",
+  "prompts": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:792c54ef98f99266c3265d6bfc7dbfeb5da92dbec2c2d12dceddc871020625f7",
+      "total_additions": 14,
+      "total_deletions": 8,
+      "accepted_lines": 13,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:792c54ef98f99266c3265d6bfc7dbfeb5da92dbec2c2d12dceddc871020625f7",
+      "stats": {
+        "total_additions": 14,
+        "total_deletions": 8,
+        "accepted_lines": 13,
+        "overriden_lines": 0,
+        "files": {
+          "app/api/approvals/[id]/route.ts": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "app/api/menu/route.ts": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "app/api/settings/route.ts": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "app/api/team/invites/route.ts": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "lib/auth.ts": {
+            "total_additions": 5,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "tsconfig.tsbuildinfo": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"86a144d180b4d5b89b5bcb745e755bce86380331","tree":"a431cb61c17e900bbd8d2aee6837af73da12ca07","files":{"app/api/approvals/[id]/route.ts":"888b4b4db721eafd760095d5ccf9b45cb1ce033c","app/api/menu/route.ts":"e13cf10f8ffb94cc77686cf35ad8ccc5b5fea6ca","app/api/settings/route.ts":"e11b7175ae08668451c6feeeccfd0325d4c31527","app/api/team/invites/route.ts":"b8e3950a18feea18052a279709a79327a09d54fa","lib/auth.ts":"f13e6fa89cfc7631da35db9fa0ee2d055a3e3b44"},"digest":"de6077b7247fd8a118f464c60bc3b10a61c44ca0cd3fa6de0f347fed3faf9da2"}
+}
