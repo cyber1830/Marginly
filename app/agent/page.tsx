@@ -1,11 +1,45 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { Mic, Search, Square } from "lucide-react";
 export default function AgentPage() {
   const [message, setMessage] = useState("");
   const [zipcode, setZipcode] = useState("400001");
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [suggestedAction, setSuggestedAction] = useState("");
+  const [voiceError, setVoiceError] = useState("");
+  function toggleVoice() {
+    const speechWindow = window as Window & {
+      SpeechRecognition?: new () => any;
+      webkitSpeechRecognition?: new () => any;
+    };
+    const SpeechRecognition =
+      speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setVoiceError("Voice input is not supported in this browser.");
+      return;
+    }
+    if (listening) {
+      setListening(false);
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.onstart = () => setListening(true);
+    recognition.onend = () => setListening(false);
+    recognition.onerror = () => {
+      setListening(false);
+      setVoiceError("I could not hear that. Please try again.");
+    };
+    recognition.onresult = (event: any) => {
+      setMessage(event.results[0][0].transcript);
+      setVoiceError("");
+    };
+    recognition.start();
+  }
   async function ask(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
@@ -16,6 +50,11 @@ export default function AgentPage() {
     });
     const data = await response.json();
     setReply(response.ok ? data.reply : "Please sign in to use the agent.");
+    setSuggestedAction(
+      response.ok
+        ? "Review this recommendation in Menu Studio before applying it."
+        : "",
+    );
     setBusy(false);
   }
   return (
@@ -28,10 +67,10 @@ export default function AgentPage() {
           Marginly Agent
         </p>
         <h1 className="mt-4 font-display text-6xl">Ask your menu agent.</h1>
-        <p className="mt-4 text-ink/55">
-          The agent analyses Indian market signals and drafts suggestions.
-          Nothing changes price, menu, image or order routing without your
-          approval.
+          <p className="mt-4 max-w-2xl text-ink/55">
+          Search your restaurant operation by typing or speaking. The agent can
+          look across pricing, menu gaps, orders and market signals, then draft
+          the next action for your approval.
         </p>
         <section className="mt-10 rounded-card border border-ink/10 bg-paper p-7">
           <div className="min-h-40 rounded-xl bg-[#f3eee7] p-5 text-sm">
@@ -49,6 +88,18 @@ export default function AgentPage() {
               </p>
             )}
           </div>
+          <div className="mb-5 flex flex-wrap gap-2">
+            {["What should I price my biryani at?", "Find menu gaps", "Show today's orders"].map((prompt) => (
+              <button
+                type="button"
+                key={prompt}
+                onClick={() => setMessage(prompt)}
+                className="rounded-full border border-ink/15 px-3 py-2 text-xs text-ink/60 hover:border-forest hover:text-forest"
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
           <form onSubmit={ask} className="mt-5 flex flex-wrap gap-2">
             <input
               value={zipcode}
@@ -65,12 +116,27 @@ export default function AgentPage() {
               className="min-w-0 flex-1 rounded-lg border border-ink/15 bg-white p-3 outline-none focus:border-forest"
             />
             <button
+              type="button"
+              onClick={toggleVoice}
+              aria-label={listening ? "Stop voice input" : "Use voice input"}
+              className={`rounded-full border px-4 py-3 ${listening ? "border-tomato text-tomato" : "border-forest text-forest"}`}
+            >
+              {listening ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+            </button>
+            <button
               disabled={busy}
               className="rounded-full bg-forest px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
             >
               {busy ? "Thinking…" : "Ask agent"}
             </button>
           </form>
+          {voiceError && <p className="mt-3 text-xs text-tomato">{voiceError}</p>}
+          {suggestedAction && (
+            <div className="mt-5 flex items-center gap-2 rounded-lg bg-[#e6f0e8] p-4 text-xs text-forest">
+              <Search className="h-4 w-4 shrink-0" />
+              {suggestedAction}
+            </div>
+          )}
           <p className="mt-4 text-xs text-ink/45">
             Illustrative agent response · connect an LLM and licensed market
             data for production.
