@@ -1,0 +1,72 @@
+app/api/lead/route.ts
+  s_77169d7950609d::t_241f8abe8837e3 18-22
+app/page.tsx
+  s_77169d7950609d::t_fb5d81208b339f 131,355-357,363-371,377-381
+components/LeadForm.tsx
+  s_77169d7950609d::t_fb5d81208b339f 60-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "b00f3e290a1749cacc3a7bbea01f9aa6503174b2",
+  "branch": "main",
+  "prompts": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:c71a1d4b5fe2ca724fb1fd83085da05c2f95a3678095e6191b6544e4c3244133",
+      "total_additions": 27,
+      "total_deletions": 3,
+      "accepted_lines": 26,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_77169d7950609d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f912-444f-7c51-9ce4-b7b7fcd4ade2",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:c71a1d4b5fe2ca724fb1fd83085da05c2f95a3678095e6191b6544e4c3244133",
+      "stats": {
+        "total_additions": 27,
+        "total_deletions": 3,
+        "accepted_lines": 26,
+        "overriden_lines": 0,
+        "files": {
+          "app/api/lead/route.ts": {
+            "total_additions": 5,
+            "total_deletions": 0,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "app/page.tsx": {
+            "total_additions": 18,
+            "total_deletions": 2,
+            "accepted_lines": 18,
+            "overriden_lines": 0
+          },
+          "components/LeadForm.tsx": {
+            "total_additions": 3,
+            "total_deletions": 1,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "tsconfig.tsbuildinfo": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"b00f3e290a1749cacc3a7bbea01f9aa6503174b2","tree":"3a948a8d1347603a402a879aabb7babfe89dd156","files":{"app/api/lead/route.ts":"74c1255616b0c5c7598f9b05253648eed2045ce5","app/page.tsx":"07474fc17e0e1e12a23ad6216f012ab1e11b90bb","components/LeadForm.tsx":"62f3935dce77e88827338fbb0e2c37c8934718fa"},"digest":"f7f3ad300aed692989a9766ee5203e5a030048df5bf85fb26f4799ac30ed3590"}
+}
