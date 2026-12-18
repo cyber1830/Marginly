@@ -10,6 +10,7 @@ datasource db {
 model Restaurant {
   id          String       @id @default(uuid())
   name        String
+  plan        Plan         @default(benchmark)
   createdAt   DateTime     @default(now())
   locations   Location[]
   users       User[]
@@ -118,4 +119,10 @@ enum Role {
   manager
   staff
   marginly_team
+}
+
+enum Plan {
+  benchmark
+  early_access
+  workspace
 }

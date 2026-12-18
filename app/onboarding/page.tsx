@@ -4,6 +4,11 @@ export default function OnboardingPage() {
   const [role, setRole] = useState("Owner");
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+  const [selectedPlan] = useState(() =>
+    typeof window === "undefined"
+      ? "Benchmark"
+      : new URLSearchParams(window.location.search).get("plan") || "Benchmark",
+  );
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -17,6 +22,7 @@ export default function OnboardingPage() {
         restaurant: String(form.get("restaurant") || ""),
         zipcode: String(form.get("zipcode") || ""),
         role: role.toLowerCase(),
+        plan: selectedPlan,
       }),
     });
     if (!response.ok) {
@@ -25,7 +31,7 @@ export default function OnboardingPage() {
         const session = await fetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, role: role.toLowerCase() }),
+          body: JSON.stringify({ email, role: role.toLowerCase(), plan: selectedPlan.toLowerCase() }),
         });
         if (!session.ok) {
           setError("Unable to create your workspace");

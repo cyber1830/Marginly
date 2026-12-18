@@ -7,12 +7,12 @@ const plans = [
   },
   {
     name: "Early access",
-    price: "Let's talk",
+    price: "₹3,500/month",
     text: "Build and approve the direct-order foundation with the Marginly team.",
   },
   {
     name: "Workspace",
-    price: "Custom",
+    price: "₹7,000/month",
     text: "Bring together orders, reports, agent suggestions, visuals and team roles.",
   },
 ];

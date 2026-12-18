@@ -8,6 +8,7 @@ export async function POST(request: Request) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
   const restaurant = typeof body.restaurant === "string" ? body.restaurant.trim() : "";
+  const plan = body.plan === "Early access" ? "early_access" : body.plan === "Workspace" ? "workspace" : "benchmark";
   if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || restaurant.length < 2) {
     return NextResponse.json({ error: "Email, restaurant and 8-character password are required" }, { status: 400 });
   }
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
   const created = await prisma.restaurant.create({
     data: {
       name: restaurant,
+      plan,
       users: {
         create: { email, passwordHash: await hashPassword(password), role: "owner" },
       },
@@ -28,7 +30,7 @@ export async function POST(request: Request) {
   });
   const user = created.users[0];
   const response = NextResponse.json({ ok: true, user });
-  response.cookies.set("marginly_demo_session", createSessionToken({ email, role: "owner" }), {
+  response.cookies.set("marginly_demo_session", createSessionToken({ email, role: "owner", plan }), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

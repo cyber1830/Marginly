@@ -8,7 +8,10 @@ export async function POST(request: Request) {
   const role = ["owner", "manager", "staff"].includes(body.role)
     ? body.role
     : "owner";
-  const token = createSessionToken({ email: body.email.trim().toLowerCase(), role });
+  const plan = ["benchmark", "early_access", "workspace"].includes(body.plan)
+    ? body.plan
+    : "benchmark";
+  const token = createSessionToken({ email: body.email.trim().toLowerCase(), role, plan });
   const response = NextResponse.json({
     ok: true,
     demo: true,

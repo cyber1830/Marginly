@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 export type Session = {
   email: string;
   role: "owner" | "manager" | "staff";
+  plan: "benchmark" | "early_access" | "workspace";
   exp: number;
 };
 
@@ -59,4 +60,9 @@ export function hasDemoSession(request: Request) {
 export function hasRole(request: Request, allowed: Session["role"][]) {
   const session = getSession(request);
   return session !== null && allowed.includes(session.role);
+}
+
+export function hasPlan(request: Request, allowed: Session["plan"][]) {
+  const session = getSession(request);
+  return session !== null && allowed.includes(session.plan);
 }

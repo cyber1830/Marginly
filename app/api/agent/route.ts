@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasDemoSession } from "../../../lib/auth";
+import { hasPlan } from "../../../lib/auth";
 const replies: Record<string, string> = {
   price:
     "In PIN 400001, similar biryani dishes sit around ₹329–₹379. A ₹349 price keeps Marginly Kitchens in the market range.",
@@ -9,10 +9,10 @@ const replies: Record<string, string> = {
     "I found 4 illustrative opportunities: raise biryani by ₹30, add a family combo, highlight paneer tikka, and refresh your direct-order offer.",
 };
 export async function POST(request: Request) {
-  if (!hasDemoSession(request))
+  if (!hasPlan(request, ["early_access", "workspace"]))
     return NextResponse.json(
-      { error: "Owner session required" },
-      { status: 401 },
+      { error: "Early Access or Workspace plan required" },
+      { status: 403 },
     );
   const body = await request.json().catch(() => ({}));
   const text = String(body.message || "").toLowerCase();

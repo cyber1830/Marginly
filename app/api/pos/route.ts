@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { hasPlan } from "../../../lib/auth";
 
 type PosState = {
   connected: boolean;
@@ -20,11 +21,13 @@ const state: PosState = {
   illustrative: true,
 };
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!hasPlan(request, ["workspace"])) return NextResponse.json({ error: "Workspace plan required" }, { status: 403 });
   return NextResponse.json(state);
 }
 
 export async function POST(request: Request) {
+  if (!hasPlan(request, ["workspace"])) return NextResponse.json({ error: "Workspace plan required" }, { status: 403 });
   const body = (await request.json().catch(() => ({}))) as {
     action?: "connect" | "sync" | "disconnect";
     provider?: string;
