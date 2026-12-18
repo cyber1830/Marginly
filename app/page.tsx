@@ -143,6 +143,7 @@ export default function Home() {
             <a href="#pricing">Pricing</a>
             <a href="#agent">Agent</a>
             <a href="#faq">FAQ</a>
+            <a href="/login">Log in</a>
           </div>
           <a
             className="rounded-full bg-forest px-4 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5"
@@ -507,16 +508,19 @@ export default function Home() {
             [
               "Benchmark",
               "See your PIN-code pricing and menu gaps.",
+              "Free",
               "See benchmark",
             ],
             [
               "Early access",
               "Launch Marginly Agent, approvals and direct ordering.",
+              "₹3,500/month",
               "Start with Marginly",
             ],
             [
-              "Restaurant OS",
+              "Workspace",
               "Orders, storefront, reports and team operations.",
+              "₹7,000/month",
               "Set up restaurant",
             ],
           ].map((plan, index) => (
@@ -535,11 +539,14 @@ export default function Home() {
               >
                 {plan[1]}
               </p>
+              <b className={`mt-4 block font-display text-3xl ${index === 1 ? "text-saffron" : "text-forest"}`}>
+                {plan[2]}
+              </b>
               <a
                 href={`/onboarding?plan=${encodeURIComponent(plan[0])}`}
                 className={`mt-6 inline-block rounded-full px-4 py-3 text-sm font-bold ${index === 1 ? "bg-saffron text-ink" : "bg-forest text-white"}`}
               >
-                {plan[2]} ↗
+                {plan[3]} ↗
               </a>
             </article>
           ))}

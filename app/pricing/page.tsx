@@ -2,7 +2,7 @@ import Link from "next/link";
 const plans = [
   {
     name: "Benchmark",
-    price: "Demo",
+    price: "Free",
     text: "See your zipcode pricing, assortment gaps and practical next moves.",
   },
   {

@@ -31,7 +31,7 @@ export default function OnboardingPage() {
         const session = await fetch("/api/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, role: role.toLowerCase(), plan: selectedPlan.toLowerCase() }),
+          body: JSON.stringify({ email, role: role.toLowerCase(), plan: selectedPlan }),
         });
         if (!session.ok) {
           setError("Unable to create your workspace");

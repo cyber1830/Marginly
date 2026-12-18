@@ -8,9 +8,11 @@ export async function POST(request: Request) {
   const role = ["owner", "manager", "staff"].includes(body.role)
     ? body.role
     : "owner";
-  const plan = ["benchmark", "early_access", "workspace"].includes(body.plan)
-    ? body.plan
-    : "benchmark";
+  const plan = body.plan === "Early access" || body.plan === "early_access"
+    ? "early_access"
+    : body.plan === "Workspace" || body.plan === "workspace"
+      ? "workspace"
+      : "benchmark"
   const token = createSessionToken({ email: body.email.trim().toLowerCase(), role, plan });
   const response = NextResponse.json({
     ok: true,
