@@ -128,6 +128,7 @@ export default function Home() {
   const [zipcode, setZipcode] = useState("400001");
   const [queriedZipcode, setQueriedZipcode] = useState("400001");
   const [benchmark, setBenchmark] = useState<Benchmark | null>(null);
+  const [zipcodeError, setZipcodeError] = useState("");
   const [split, setSplit] = useState(50);
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 0.3], [0, 80]);
@@ -351,18 +352,33 @@ export default function Home() {
               <input
                 value={zipcode}
                 onChange={(e) => setZipcode(e.target.value)}
+                inputMode="numeric"
+                maxLength={6}
+                pattern="[1-9][0-9]{5}"
                 aria-label="Restaurant PIN code"
                 className="w-32 rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-white outline-none"
               />
               <button
                 onClick={async () => {
-                  setQueriedZipcode(zipcode);
-                  setBenchmark(await api.benchmark(zipcode));
+                  const normalized = zipcode.replace(/\D/g, "").slice(0, 6);
+                  if (!/^[1-9][0-9]{5}$/.test(normalized)) {
+                    setZipcodeError("Enter a valid 6-digit Indian PIN code");
+                    return;
+                  }
+                  setZipcodeError("");
+                  setZipcode(normalized);
+                  setQueriedZipcode(normalized);
+                  setBenchmark(await api.benchmark(normalized));
                 }}
                 className="rounded-lg bg-saffron px-4 py-3 font-bold text-ink"
               >
                 <Search className="inline h-4 w-4" /> Check
               </button>
+              {zipcodeError && (
+                <p className="mt-2 text-xs text-[#ffc0b4]" role="alert">
+                  {zipcodeError}
+                </p>
+              )}
             </div>
             <div className="mt-10 space-y-4 text-sm text-paper/60">
               <p>

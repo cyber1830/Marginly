@@ -15,6 +15,11 @@ export async function POST(request: Request) {
       { error: "Name, restaurant and email are required" },
       { status: 400 },
     );
+  if (input.zipcode && !/^[1-9][0-9]{5}$/.test(input.zipcode))
+    return NextResponse.json(
+      { error: "Enter a valid 6-digit Indian PIN code" },
+      { status: 400 },
+    );
   if (process.env.DATABASE_URL) {
     try {
       const lead = await prisma.lead.create({

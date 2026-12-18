@@ -57,7 +57,9 @@ export function LeadForm() {
       <input
         name="zipcode"
         inputMode="numeric"
-        pattern="[0-9]{5}"
+        pattern="[1-9][0-9]{5}"
+        maxLength={6}
+        title="Enter a valid 6-digit Indian PIN code"
         className="w-full rounded-lg border border-white/20 bg-white/10 p-4 text-white outline-none placeholder:text-paper/50 focus:border-saffron"
         placeholder="Zipcode (optional)"
       />
